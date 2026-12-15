@@ -33,21 +33,24 @@ class _LoadListContentState extends State<_LoadListContent> {
   bool _loading = false;
   String? _error;
 
-  Future<void> _pickFile() async {
-        final result = await FilePicker.pickFiles(
+    Future<void> _pickFile() async {
+    final result = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['m3u', 'm3u8', 'txt'],
     );
-    if (result.isNotEmpty && result.single.bytes != null) {
-      setState(() {
-        _pickedFileText = String.fromCharCodes(result.single.bytes!);
-        _pickedFileName = result.single.name;
-      });
-    } else if (result.isNotEmpty && result.single.path != null) {
+    if (result.isNotEmpty) {
       final file = result.single;
-      setState(() {
-        _pickedFileName = file.name;
-      });
+      try {
+        final bytes = await file.readAsBytes();
+        setState(() {
+          _pickedFileText = String.fromCharCodes(bytes);
+          _pickedFileName = file.name;
+        });
+      } catch (e) {
+        setState(() {
+          _pickedFileName = file.name;
+        });
+      }
     }
   }
 
