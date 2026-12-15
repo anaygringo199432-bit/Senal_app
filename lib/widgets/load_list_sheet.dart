@@ -34,7 +34,7 @@ class _LoadListContentState extends State<_LoadListContent> {
   String? _error;
 
   Future<void> _pickFile() async {
-    final result = await FilePicker.platform.pickFiles(
+    final result = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['m3u', 'm3u8', 'txt'],
     );
