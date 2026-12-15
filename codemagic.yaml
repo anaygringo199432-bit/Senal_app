@@ -1,0 +1,18 @@
+workflows:
+  android-workflow:
+    name: Android Workflow
+    max_build_duration: 60
+    environment:
+      flutter: stable
+    scripts:
+      - name: Generar carpetas nativas si faltan
+        script: |
+          if [ ! -d "android" ]; then
+            flutter create . --platforms=android,web --project-name senal_app
+          fi
+      - name: Obtener dependencias
+        script: flutter pub get
+      - name: Compilar APK
+        script: flutter build apk --release
+    artifacts:
+      - build/**/outputs/**/*.apk
